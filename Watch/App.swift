@@ -9,7 +9,7 @@ struct WatchQQApp: App {
             RootView()
                 .environment(store)
                 .preferredColorScheme(.dark)
+                .task { await store.start() }
         }
     }
 }
-

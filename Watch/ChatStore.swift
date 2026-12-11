@@ -87,6 +87,7 @@ final class ChatStore {
         guard !started else { return }
         started = true
         await connect()
+        if client == nil { started = false }
     }
 
     static var endpoints: [String] { [RemoteConfigStore.shared.fixedEndpoint] }
